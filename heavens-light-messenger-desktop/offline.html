@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Heaven's Light Messenger — Reconnecting</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 440px;
+      background: #111a2e;
+      border: 1px solid #24324d;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px; }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    p { font-size: 0.9rem; color: #94a3b8; margin: 0 0 20px; line-height: 1.5; }
+    button {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="assets/icon.png" alt="" />
+    <h1>Unable to Reach Heaven's Light Messenger</h1>
+    <p>Please check your internet connection or server status and try reconnecting.</p>
+    <button type="button" onclick="window.hlMessengerDesktop?.retry()">Retry Connection</button>
+  </div>
+</body>
+</html>

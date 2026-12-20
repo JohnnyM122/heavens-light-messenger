@@ -1,0 +1,54 @@
+{
+  "name": "heavens-light-messenger-desktop",
+  "productName": "Heaven's Light Messenger",
+  "version": "1.0.0",
+  "description": "Heaven's Light Messenger — Custom AGPL-3.0 branded desktop chat, voice, and video application for Heaven's Light",
+  "author": "Heaven's Light Community <admin@heavenslight.online>",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://heavenslight.online/chat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JohnnyM122/heavens-light-messenger.git"
+  },
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64",
+    "build:installer": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "electronVersion": "35.7.5",
+    "appId": "online.heavenslight.messenger",
+    "productName": "Heavens Light Messenger",
+    "copyright": "Copyright © 2026 Heaven's Light Community (AGPL-3.0-or-later)",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "offline.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "HeavensLight-Messenger-Windows.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "^26.0.12"
+  }
+}

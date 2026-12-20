@@ -1,3 +1,13 @@
+# Heaven's Light Messenger
+
+> **Independent AGPL-3.0 Fork** for [Heaven's Light](https://heavenslight.online) — Christ-centered community chat, voice, video, and desktop messaging.
+> - **Web Integration:** https://heavenslight.online/chat & https://messenger.heavenslight.online
+> - **Custom Windows Desktop App:** `heavens-light-messenger-desktop/`
+> - **Branded Web Gateway Overlay:** `deploy/heavens-light/`
+> - **License & Trademark Notice:** See [BRANDING_AND_AGPL.md](BRANDING_AND_AGPL.md) and [LICENSE](LICENSE) (`AGPL-3.0-or-later`). This project is an independent fork and is not affiliated with Fluxer Platform AB.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fluxerapp/fluxer/main/fluxer_static/marketing/branding/logo-white.svg">

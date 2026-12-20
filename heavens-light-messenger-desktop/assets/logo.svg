@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="hlm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1636"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <radialGradient id="hlm-glow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#172554" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hlm-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="hlm-bubble" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded App Icon Badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#hlm-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#hlm-glow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="url(#hlm-gold)" stroke-opacity="0.48" stroke-width="6"/>
+
+  <!-- Radiant Golden Rays behind Speech Bubble -->
+  <g stroke="url(#hlm-gold)" stroke-linecap="round" stroke-width="10" opacity="0.72">
+    <line x1="256" y1="68" x2="256" y2="102"/>
+    <line x1="146" y1="100" x2="168" y2="128"/>
+    <line x1="366" y1="100" x2="344" y2="128"/>
+    <line x1="88" y1="184" x2="120" y2="198"/>
+    <line x1="424" y1="184" x2="392" y2="198"/>
+  </g>
+
+  <!-- Fellowship Chat Speech Bubble -->
+  <path d="M126 232c0-66 58-116 130-116s130 50 130 116-58 116-130 116c-18 0-36-3-52-9l-58 41c-7 5-16-1-14-10l12-49c-12-25-18-56-18-89z" fill="url(#hlm-bubble)"/>
+
+  <!-- Radiant Cross Beacon inside Bubble -->
+  <rect x="240" y="156" width="32" height="150" rx="12" fill="url(#hlm-gold)"/>
+  <rect x="196" y="200" width="120" height="32" rx="12" fill="url(#hlm-gold)"/>
+  <circle cx="256" cy="216" r="10" fill="#ffffff" opacity="0.9"/>
+</svg>

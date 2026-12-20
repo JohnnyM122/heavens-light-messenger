@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Heaven's Light Messenger</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 30% 20%, rgba(245, 158, 11, 0.22), transparent 55%), linear-gradient(145deg, #0b1120, #172554);
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      text-align: center;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      user-select: none;
+    }
+    img { width: 82px; height: 82px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+    p { font-size: 0.85rem; color: #cbd5e1; }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin-top: 6px;
+    }
+    .license { font-size: 0.72rem; color: #94a3b8; margin-top: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <img src="assets/icon.png" alt="Heaven's Light Messenger" />
+  <h1>Heaven's Light Messenger</h1>
+  <p>Connecting to your fellowship server...</p>
+  <div class="spinner" aria-hidden="true"></div>
+  <div class="license">Open Source (AGPL-3.0-or-later) • heavenslight.online</div>
+</body>
+</html>

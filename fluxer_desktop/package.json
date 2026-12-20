@@ -1,9 +1,9 @@
 {
 	"name": "fluxer_desktop",
 	"version": "0.0.0",
-	"description": "Instant messaging and VoIP application",
-	"homepage": "https://fluxer.com",
-	"author": "Fluxer Platform AB <support@fluxer.com>",
+	"description": "Heaven's Light Messenger — Christ-centered instant messaging, voice, and video desktop app (AGPL-3.0 fork of Fluxer)",
+	"homepage": "https://heavenslight.online/chat",
+	"author": "Heaven's Light Community <admin@heavenslight.online>",
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"type": "module",
