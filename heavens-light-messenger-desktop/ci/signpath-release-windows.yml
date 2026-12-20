@@ -1,0 +1,103 @@
+name: Release Signed Windows Desktop App (SignPath Foundation)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: heavens-light-messenger-desktop
+    steps:
+      - name: Checkout Heaven's Light Messenger
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build dependencies
+        run: npm install
+
+      - name: Build unsigned Windows Installer & Portable EXE
+        run: npx electron-builder --config electron-builder.config.cjs --win --x64 --config.npmRebuild=false
+
+      - name: Package artifacts for SignPath Foundation
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path signpath-in | Out-Null
+          Copy-Item "dist-win\HeavensLight-Messenger-Setup.exe" "signpath-in\"
+          Copy-Item "dist-win\HeavensLight-Messenger-Windows.exe" "signpath-in\"
+          Compress-Archive -Path "signpath-in\*" -DestinationPath "heavens-light-messenger-unsigned.zip" -Force
+
+      - name: Upload unsigned artifact for SignPath
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-windows-artifacts
+          path: heavens-light-messenger-desktop/heavens-light-messenger-unsigned.zip
+          retention-days: 7
+
+  sign-with-signpath:
+    needs: build-unsigned
+    runs-on: windows-latest
+    steps:
+      - name: Download unsigned artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: unsigned-windows-artifacts
+
+      - name: Submit Signing Request to SignPath Foundation
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'heavens-light-messenger' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG_SLUG || 'zip-installer-and-portable' }}
+          github-artifact-id: heavens-light-messenger-unsigned.zip
+          wait-for-completion: true
+          output-artifact-directory: signed-out
+
+      - name: Extract & Verify Signed Authenticode Binaries
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Path signed-out -Filter *.zip | Select-Object -First 1
+          if ($zip) {
+            Expand-Archive -Path $zip.FullName -DestinationPath signed-ready -Force
+          } else {
+            New-Item -ItemType Directory -Force -Path signed-ready | Out-Null
+            Copy-Item "signed-out\*.exe" "signed-ready\"
+          }
+          foreach ($exe in Get-ChildItem -Path signed-ready -Filter *.exe) {
+            $sig = Get-AuthenticodeSignature -FilePath $exe.FullName
+            Write-Host "$($exe.Name) -> Status: $($sig.Status) | Signer: $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne 'Valid') {
+              throw "Authenticode signature invalid for $($exe.Name): $($sig.Status)"
+            }
+          }
+
+      - name: Upload Signed Windows Executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: heavens-light-messenger-windows-signed
+          path: signed-ready/*.exe
+
+      - name: Publish Signed GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: signed-ready/*.exe
+          generate_release_notes: true

@@ -8,6 +8,19 @@
 
 ---
 
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Privacy Policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it (such as connecting to the user-selected Heaven's Light Messenger server).
+- **Build & Signing Integrity:** All signed Windows binaries are built exclusively via public GitHub Actions workflows from this public repository (`JohnnyM122/heavens-light-messenger`).
+- **Team Roles:**
+  - **Committers & Reviewers:** [JohnnyM122](https://github.com/JohnnyM122)
+  - **Approvers:** [JohnnyM122](https://github.com/JohnnyM122)
+- **Setup & Workflow:** See `heavens-light-messenger-desktop/CODE_SIGNING_GUIDE.md` and `heavens-light-messenger-desktop/ci/signpath-release-windows.yml`.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fluxerapp/fluxer/main/fluxer_static/marketing/branding/logo-white.svg">

@@ -1,51 +1,41 @@
 # Windows 11 Smart App Control — Code Signing Setup Guide
 
-Windows 11 **Smart App Control** blocks any unsigned `.exe`. The fastest and most affordable way to get immediate trust from both **Smart App Control** and **Microsoft Defender SmartScreen** is **Microsoft Azure Trusted Signing** (~$9.99/month, Basic tier).
+Windows 11 **Smart App Control** requires Windows `.exe` installers to be digitally signed with a publicly trusted Authenticode certificate.
 
 ---
 
-## Step 1: Set Up Microsoft Azure Trusted Signing (~10 minutes)
+## Option 1 (100% FREE for Open Source): SignPath Foundation
 
-1. Sign into the [Azure Portal](https://portal.azure.com) (using a Business / Organization or Individual Developer account).
-2. Search for **Trusted Signing Accounts** → **Create**:
-   - **Region:** `East US` (endpoint `https://eus.codesigning.azure.net`) or `West US 2` (`https://wus2.codesigning.azure.net`)
-   - **Pricing Tier:** `Basic` (~$9.99/month, includes 5,000 signatures/month)
-3. Inside your new Trusted Signing Account → **Identity validations** → **New identity validation**:
-   - Choose **Public** (for public Windows distribution trusted by Smart App Control) and complete identity verification for your organization or individual developer profile.
-4. Once Identity Validation is **Completed**, go to **Certificate profiles** → **Create**:
-   - **Certificate type:** `Public Trust`
-   - Select your validated identity and save the **Certificate Profile Name** (e.g., `heavenslight-public-trust`).
-5. Create an Entra ID App Registration (for `electron-builder` / GitHub Actions):
-   - Go to **Microsoft Entra ID → App registrations → New registration** (e.g., `heavens-light-messenger-signer`).
-   - Copy **Application (client) ID** (`AZURE_CLIENT_ID`) and **Directory (tenant) ID** (`AZURE_TENANT_ID`).
-   - Go to **Certificates & secrets → New client secret** and copy the secret value (`AZURE_CLIENT_SECRET`).
-6. Grant signing permission:
-   - Go back to your **Trusted Signing Account → Access control (IAM) → Add role assignment**.
-   - Assign role **`Trusted Signing Certificate Profile Signer`** to your app registration (`heavens-light-messenger-signer`).
+Because **Heaven's Light Messenger** is an OSI-approved open-source (**AGPL-3.0-or-later**) project hosted publicly on GitHub (`https://github.com/JohnnyM122/heavens-light-messenger`), it qualifies for **free publicly trusted Windows code signing** through [SignPath Foundation](https://signpath.org).
+
+### Step 1: Apply to SignPath Foundation
+1. Go to **https://signpath.org/open-source/apply** (or https://signpath.org).
+2. Fill in your project details:
+   - **Project Name:** `Heaven's Light Messenger`
+   - **Repository URL:** `https://github.com/JohnnyM122/heavens-light-messenger`
+   - **License:** `AGPL-3.0-or-later`
+   - **Code Signing Policy URL:** `https://github.com/JohnnyM122/heavens-light-messenger#code-signing-policy` (already added to `README.md`!)
+   - **CI System:** `GitHub Actions`
+3. Once approved, SignPath will send you your **Organization ID**, **Project Slug** (create `heavens-light-messenger`), **Artifact Configuration** (`zip-installer-and-portable` configured to sign `*.exe` inside the zip), **Signing Policy** (`release-signing`), and a **CI API Token**.
+
+### Step 2: Enable the SignPath GitHub Actions Workflow
+1. Copy `heavens-light-messenger-desktop/ci/signpath-release-windows.yml` to `.github/workflows/signpath-release-windows.yml` in `JohnnyM122/heavens-light-messenger` (or paste it via GitHub's Web UI → **Add file → Create new file**).
+2. In **GitHub Repo → Settings → Secrets and variables → Actions → Secrets**, add:
+   - `SIGNPATH_API_TOKEN`
+   - `SIGNPATH_ORGANIZATION_ID`
+3. Run **Actions → Release Signed Windows Desktop App (SignPath Foundation) → Run workflow** (or push a tag like `v1.0.0`).
+4. SignPath signs `HeavensLight-Messenger-Setup.exe` and `HeavensLight-Messenger-Windows.exe` with a publicly trusted SignPath Foundation certificate, verifies `Status: Valid`, and attaches them to the workflow artifact / GitHub Release.
+5. Upload the signed `HeavensLight-Messenger-Setup.exe` and `HeavensLight-Messenger-Windows.exe` to `/opt/heavens-light/server/downloads/` on your OptiPlex so `https://heavenslight.online/chat` serves the Smart App Control-trusted builds!
 
 ---
 
-## Step 2A: Build & Sign Locally on Windows
+## Option 2 (Paid / Instant Approval): Microsoft Azure Trusted Signing
 
-1. Copy `.env.signing.example` to `.env.signing` in `heavens-light-messenger-desktop/`.
-2. Fill in your 7 `AZURE_*` values (or `CSC_LINK` + `CSC_KEY_PASSWORD` if using a `.pfx` certificate).
-3. Run:
+If you prefer immediate Microsoft-managed signing (~$9.99/month Basic tier):
+1. Create a **Trusted Signing Account** and **Public Trust** certificate profile in [Azure Portal](https://portal.azure.com).
+2. Copy `.env.signing.example` to `.env.signing` in `heavens-light-messenger-desktop/` and fill in your 7 `AZURE_*` values.
+3. Run locally on Windows:
    ```powershell
    .\scripts\build-signed.ps1 -DeployToServer
    ```
-   This builds **both** the signed installer (`HeavensLight-Messenger-Setup.exe`) and signed portable executable (`HeavensLight-Messenger-Windows.exe`), verifies `Status=Valid` via `Get-AuthenticodeSignature`, and uploads them directly to `https://heavenslight.online/downloads/`.
-
----
-
-## Step 2B: Or Build & Sign Automatically via GitHub Actions
-
-Add those same 7 secrets under **GitHub Repo (`JohnnyM122/heavens-light-messenger`) → Settings → Secrets and variables → Actions**:
-- `AZURE_TENANT_ID`
-- `AZURE_CLIENT_ID`
-- `AZURE_CLIENT_SECRET`
-- `AZURE_SIGNING_ENDPOINT`
-- `AZURE_SIGNING_ACCOUNT`
-- `AZURE_CERT_PROFILE`
-- `AZURE_PUBLISHER_NAME`
-
-Then go to **Actions → Build Signed Windows Desktop App → Run workflow** to produce signed `HeavensLight-Messenger-Setup.exe` & `HeavensLight-Messenger-Windows.exe` releases automatically!
+   This signs both installers, verifies `Status=Valid`, and uploads them straight to `https://heavenslight.online/downloads/`.
