@@ -14,8 +14,9 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win portable --x64",
-    "build:installer": "electron-builder --win nsis --x64"
+    "build:win": "electron-builder --config electron-builder.config.cjs --win portable --x64",
+    "build:installer": "electron-builder --config electron-builder.config.cjs --win nsis --x64",
+    "build:signed": "powershell -ExecutionPolicy Bypass -File scripts/build-signed.ps1"
   },
   "build": {
     "electronVersion": "35.7.5",

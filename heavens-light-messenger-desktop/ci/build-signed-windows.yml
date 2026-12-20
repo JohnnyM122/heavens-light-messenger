@@ -1,0 +1,59 @@
+name: Build Signed Windows Desktop App
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: heavens-light-messenger-desktop
+    steps:
+      - name: Checkout Heaven's Light Messenger
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build dependencies
+        run: npm install
+
+      - name: Build & Sign Windows Installer + Portable EXE
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+          AZURE_PUBLISHER_NAME: ${{ secrets.AZURE_PUBLISHER_NAME }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: npx electron-builder --config electron-builder.config.cjs --win --x64 --config.npmRebuild=false
+
+      - name: Verify Authenticode Signatures (when signing configured)
+        shell: pwsh
+        run: |
+          foreach ($f in @("dist-win\HeavensLight-Messenger-Setup.exe", "dist-win\HeavensLight-Messenger-Windows.exe")) {
+            if (Test-Path $f) {
+              $sig = Get-AuthenticodeSignature -FilePath $f
+              Write-Host "$f -> Status: $($sig.Status) | Subject: $($sig.SignerCertificate.Subject)"
+            }
+          }
+
+      - name: Upload Windows Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: heavens-light-messenger-windows
+          path: |
+            heavens-light-messenger-desktop/dist-win/HeavensLight-Messenger-Setup.exe
+            heavens-light-messenger-desktop/dist-win/HeavensLight-Messenger-Windows.exe
