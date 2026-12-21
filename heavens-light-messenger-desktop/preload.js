@@ -16,11 +16,15 @@ function subscribe(channel, callback) {
 const electronBridge = {
   platform: process.platform,
   arch: process.arch,
-  version: '1.0.0',
+  version: '1.0.1',
   buildChannel: 'stable',
   capabilities: {
     // Use browser IndexedDB/localStorage rather than Fluxer's proprietary native SQLite appStore
     appStore: false
+  },
+  // Required by Fluxer's DesktopAuthRuntimeTargetBoundary on the Sign-In / Auth screens
+  desktopRuntimeConfig: {
+    initialInput: () => Promise.resolve(window.location.origin || 'https://fluxer.heavenslight.online')
   },
 
   // Desktop metadata
