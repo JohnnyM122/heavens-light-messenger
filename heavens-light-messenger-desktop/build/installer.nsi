@@ -32,9 +32,9 @@ Section "Install" INSTALL_SECTION_ID
   SetShellVarContext current
   SetOutPath "$INSTDIR"
 
-  ; During silent auto-updates (/S), give the previous app process a moment to release file locks
-  IfSilent 0 +2
-    Sleep 1200
+  ; Close any running instance (including minimized tray process) so files are never locked during upgrade
+  nsExec::ExecToLog "taskkill /F /IM $\"${APP_EXECUTABLE_FILENAME}$\""
+  Sleep 800
 
   ; Extract the 7z app payload bundled by electron-builder
   InitPluginsDir
