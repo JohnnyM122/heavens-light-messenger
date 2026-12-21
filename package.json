@@ -1,51 +1,60 @@
 {
-	"name": "fluxer",
-	"private": true,
-	"scripts": {
-		"build": "cargo run -p fluxer-dev -- build",
-		"dev": "cargo run -p fluxer-dev -- dev",
-		"dev:bootstrap": "cargo run -p fluxer-dev -- bootstrap",
-		"dev:cassandra:apply": "cargo run -p fluxer-dev -- cassandra apply",
-		"dev:cassandra:diff": "cargo run -p fluxer-dev -- cassandra diff",
-		"dev:cassandra:verify": "cargo run -p fluxer-dev -- cassandra verify",
-		"dev:desktop:app": "cargo run -p fluxer-dev -- desktop app",
-		"dev:desktop:build": "cargo run -p fluxer-dev -- desktop build",
-		"dev:desktop:deps": "cargo run -p fluxer-dev -- desktop deps",
-		"dev:desktop:install": "cargo run -p fluxer-dev -- desktop install",
-		"dev:desktop:package": "cargo run -p fluxer-dev -- desktop package",
-		"dev:desktop:pkgs": "cargo run -p fluxer-dev -- desktop pkgs",
-		"dev:desktop:run": "cargo run -p fluxer-dev -- desktop run",
-		"dev:infra:restart": "pnpm dev:infra:stop && pnpm dev:infra:start",
-		"dev:infra:start": "cargo run -p fluxer-dev -- infra start",
-		"dev:infra:status": "cargo run -p fluxer-dev -- infra status",
-		"dev:infra:stop": "cargo run -p fluxer-dev -- infra stop",
-		"dev:services": "cargo run -p fluxer-dev -- rust-services",
-		"dev:tunnel": "cargo run -p fluxer-dev -- dev --cloudflare-tunnel",
-		"dev:tunnel:configure": "cargo run -p fluxer-dev -- tunnel configure",
-		"dev:tunnel:env": "cargo run -p fluxer-dev -- tunnel print-env",
-		"dev:tunnel:run": "cargo run -p fluxer-dev -- tunnel run",
-		"docs:build": "pnpm --filter fluxer_docs build",
-		"docs:dev": "pnpm --filter fluxer_docs dev",
-		"docs:typecheck": "pnpm --filter fluxer_docs typecheck",
-		"i18n:compile": "pnpm --filter fluxer_app i18n:compile && pnpm --filter @fluxer/i18n static:sync && pnpm --filter @fluxer/i18n generate:types && pnpm --filter @pkgs/email html:compile",
-		"i18n:refresh": "pnpm --filter fluxer_app i18n:refresh",
-		"i18n:source-sync": "pnpm i18n:refresh && pnpm i18n:compile",
-		"knip": "tools/ci/run.sh ci --step knip",
-		"lint": "biome ci && eslint . --max-warnings 0 && pnpm --filter fluxer_app theming:data-flx:check",
-		"lint:gleam": "fluxer_gateway/scripts/lint.sh",
-		"openapi:generate": "pnpm --filter @fluxer/openapi generate",
-		"openapi:validate": "pnpm --filter @fluxer/openapi validate",
-		"test": "tools/ci/run.sh ci --step test",
-		"typecheck": "tools/ci/run.sh ci --step typecheck"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "catalog:",
-		"eslint": "catalog:",
-		"eslint-plugin-react-google-translate": "catalog:",
-		"knip": "catalog:",
-		"typescript": "catalog:",
-		"typescript-eslint": "catalog:",
-		"vite": "catalog:"
-	},
-	"packageManager": "pnpm@11.27.0"
+  "name": "heavens-light-messenger-desktop",
+  "productName": "Heaven's Light Messenger",
+  "version": "1.0.1",
+  "description": "Heaven's Light Messenger — Custom AGPL-3.0 branded desktop chat, voice, and video application for Heaven's Light",
+  "author": "Heaven's Light Community <admin@heavenslight.online>",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://heavenslight.online/chat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JohnnyM122/heavens-light-messenger.git"
+  },
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --config electron-builder.config.cjs --win portable --x64",
+    "build:installer": "electron-builder --config electron-builder.config.cjs --win nsis --x64",
+    "build:msix": "electron-builder --config electron-builder.config.cjs --win appx --x64",
+    "build:signed": "powershell -ExecutionPolicy Bypass -File scripts/build-signed.ps1"
+  },
+  "build": {
+    "electronVersion": "35.7.5",
+    "appId": "online.heavenslight.messenger",
+    "productName": "Heavens Light Messenger",
+    "copyright": "Copyright © 2026 Heaven's Light Community (AGPL-3.0-or-later)",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "offline.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "HeavensLight-Messenger-Windows.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "uiohook-napi": "^1.5.5"
+  }
 }
