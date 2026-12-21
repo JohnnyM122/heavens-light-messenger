@@ -12,6 +12,8 @@
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
+- **Downloads Page:** https://heavenslight.online/downloads/
+- **Full Privacy Policy:** https://heavenslight.online/downloads/privacy.html
 - **Privacy Policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it (such as connecting to the user-selected Heaven's Light Messenger server).
 - **Build & Signing Integrity:** All signed Windows binaries are built exclusively via public GitHub Actions workflows from this public repository (`JohnnyM122/heavens-light-messenger`).
 - **Team Roles:**

@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download Heaven's Light Messenger — Windows &amp; Desktop App</title>
+  <meta name="description" content="Download Heaven's Light Messenger for Windows (Installer, Portable, or Desktop Web App). Free, open-source AGPL-3.0 Christ-centered real-time chat, voice, and video." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #17223a;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    header img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none !important;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-outline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #1e2c48; }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+    .section p, .section li {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .section strong { color: var(--text); }
+    .section ul { padding-left: 20px; margin: 8px 0 0; }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img src="/icons/heavens-light-messenger-logo.svg" alt="Heaven's Light Messenger logo" />
+      <div>
+        <h1>Heaven's Light Messenger <span class="badge">AGPL-3.0 Open Source</span></h1>
+        <p class="subtitle">Free, self-hosted Christ-centered real-time fellowship chat, voice, and video desktop client.</p>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Download options">
+      <article class="card">
+        <h2>Windows Installer (.exe)</h2>
+        <p>Recommended native Windows 10/11 (x64) setup wizard. Installs Heaven's Light Messenger with Desktop &amp; Start Menu shortcuts, native titlebar, screen sharing, and system-wide Push-to-Talk.</p>
+        <a class="btn btn-primary" href="/downloads/HeavensLight-Messenger-Setup.exe" download="HeavensLight-Messenger-Setup.exe">
+          Download Setup (.exe)
+        </a>
+      </article>
+
+      <article class="card">
+        <h2>Windows Portable (.exe)</h2>
+        <p>Single self-contained Windows 10/11 (x64) executable. Run directly from any folder or USB drive with no installation required.</p>
+        <a class="btn btn-outline" href="/downloads/HeavensLight-Messenger-Windows.exe" download="HeavensLight-Messenger-Windows.exe">
+          Download Portable (.exe)
+        </a>
+      </article>
+
+      <article class="card">
+        <h2>Desktop Web App (PWA)</h2>
+        <p>Lightweight browser-installed desktop app for Windows, macOS, and Linux. Always up to date with zero installer required.</p>
+        <a class="btn btn-outline" href="https://messenger.heavenslight.online/app?install=1" target="_blank" rel="noopener noreferrer">
+          Install Web App (PWA)
+        </a>
+      </article>
+    </section>
+
+    <section class="section" id="code-signing-policy">
+      <h2>Code Signing &amp; SignPath Foundation Attribution</h2>
+      <p>
+        <strong>Free code signing provided by <a href="https://signpath.io" target="_blank" rel="noopener noreferrer">SignPath.io</a>, certificate by <a href="https://signpath.org" target="_blank" rel="noopener noreferrer">SignPath Foundation</a>.</strong>
+      </p>
+      <p>
+        Official Windows release binaries for <strong>Heaven's Light Messenger</strong> are built transparently from public source code using automated GitHub Actions workflows and signed through the SignPath Foundation open-source code signing program.
+      </p>
+      <ul>
+        <li><strong>Source Repository:</strong> <a href="https://github.com/JohnnyM122/heavens-light-messenger" target="_blank" rel="noopener noreferrer">https://github.com/JohnnyM122/heavens-light-messenger</a> (GNU AGPL-3.0-or-later)</li>
+        <li><strong>Signing Policy:</strong> This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</li>
+        <li><strong>Team Roles:</strong> Committers and Reviewers are verified maintainers of the Heaven's Light open-source repository; Approvers review and approve release builds before public signing and distribution.</li>
+        <li><strong>Privacy Policy:</strong> <a href="/downloads/privacy.html">https://heavenslight.online/downloads/privacy.html</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Heaven's Light Community &bull; Licensed under AGPL-3.0-or-later</span>
+      <nav class="links" aria-label="Project links">
+        <a href="https://heavenslight.online">Heaven's Light Home</a>
+        <a href="https://github.com/JohnnyM122/heavens-light-messenger" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+        <a href="/downloads/privacy.html">Privacy Policy</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,5 +1,7 @@
 .env.signing
+.env.msstore
 *.pfx
 *.p12
 dist-win/
 node_modules/
+tools/

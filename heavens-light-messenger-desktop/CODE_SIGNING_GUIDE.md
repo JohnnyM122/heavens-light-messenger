@@ -29,7 +29,50 @@ Because **Heaven's Light Messenger** is an OSI-approved open-source (**AGPL-3.0-
 
 ---
 
-## Option 2 (Paid / Instant Approval): Microsoft Azure Trusted Signing
+## Option 2 (Commercial CA Cloud HSM — Both Apps): SSL.com eSigner
+
+Publicly trusted Authenticode signing (Individual IV, Organization OV, or EV) stored in SSL.com's cloud HSM — no physical USB dongle required, and works for both **Heaven's Light Messenger** and **Windows Employee App**.
+
+### Step 1: Enroll Your Certificate in SSL.com eSigner
+1. Purchase an **Individual (IV)**, **OV**, or **EV** Code Signing certificate from [SSL.com](https://www.ssl.com/certificates/code-signing/) and complete identity validation.
+2. In your SSL.com portal, enroll the certificate in **eSigner** (Cloud Code Signing) using an authenticator app / TOTP.
+3. Save these 4 values from your SSL.com account:
+   - `SSL_COM_ESIGNER_USERNAME` — your SSL.com login email/username
+   - `SSL_COM_ESIGNER_PASSWORD` — your SSL.com account password
+   - `SSL_COM_ESIGNER_CREDENTIAL_ID` — your certificate's eSigner Credential ID (GUID)
+   - `SSL_COM_ESIGNER_TOTP_SECRET` — the base32 TOTP secret shown during eSigner 2FA setup
+
+### Step 2A: Sign Locally on Windows
+1. Copy `.env.signing.example` to `.env.signing` inside `heavens-light-messenger-desktop/` and fill in the 4 `SSL_COM_ESIGNER_*` values.
+   *(Tip: `windows-employee-app/scripts/build-signed.ps1` automatically reuses `heavens-light-messenger-desktop/.env.signing` and its downloaded `CodeSignTool` if you don't create a separate `.env.signing` in `windows-employee-app/`.)*
+2. Run locally on Windows (auto-downloads SSL.com `CodeSignTool` on first run, signs inner `.exe` + installers, and verifies `Status=Valid`):
+   ```powershell
+   # Heaven's Light Messenger (both NSIS Setup + Portable):
+   cd heavens-light-messenger-desktop
+   .\scripts\build-signed.ps1 -DeployToServer
+
+   # Or build only one target to conserve monthly eSigner signings:
+   .\scripts\build-signed.ps1 -Target nsis
+
+   # Heaven's Light Employee App:
+   cd ..\windows-employee-app
+   .\scripts\build-signed.ps1
+   ```
+
+### Step 2B: Sign Automatically in GitHub Actions CI
+1. Copy the workflow(s) to `.github/workflows/`:
+   - Messenger: `heavens-light-messenger-desktop/ci/esigner-release-windows.yml`
+   - Employee App: `windows-employee-app/ci/esigner-release-windows.yml`
+2. In **GitHub Repo → Settings → Secrets and variables → Actions → Secrets**, add:
+   - `SSL_COM_ESIGNER_USERNAME`
+   - `SSL_COM_ESIGNER_PASSWORD`
+   - `SSL_COM_ESIGNER_CREDENTIAL_ID`
+   - `SSL_COM_ESIGNER_TOTP_SECRET`
+3. Trigger via **Actions → Run workflow** (choosing `all`, `nsis`, or `portable`) or push a release tag (`v*` for Messenger, `employee-v*` for Employee App).
+
+---
+
+## Option 3 (Paid / Instant Approval): Microsoft Azure Trusted Signing
 
 If you prefer immediate Microsoft-managed signing (~$9.99/month Basic tier):
 1. Create a **Trusted Signing Account** and **Public Trust** certificate profile in [Azure Portal](https://portal.azure.com).

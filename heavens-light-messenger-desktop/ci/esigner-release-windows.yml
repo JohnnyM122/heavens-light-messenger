@@ -1,0 +1,106 @@
+name: Release Signed Windows Desktop App (SSL.com eSigner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Windows package targets to build and sign'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - nsis
+          - portable
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sign-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: heavens-light-messenger-desktop
+    steps:
+      - name: Checkout Heaven's Light Messenger
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build dependencies
+        run: npm install
+
+      - name: Download SSL.com CodeSignTool
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "CodeSignTool"
+          $zip = Join-Path $env:RUNNER_TEMP "CodeSignTool-windows.zip"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Invoke-WebRequest -Uri "https://www.ssl.com/download/codesigntool-for-windows/" -OutFile $zip -UseBasicParsing
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          Remove-Item -Path $zip -Force -ErrorAction SilentlyContinue
+          $toolDir = Get-ChildItem -Path $dest -Directory | Where-Object {
+            (Test-Path (Join-Path $_.FullName "CodeSignTool.bat")) -or (Test-Path (Join-Path $_.FullName "jar"))
+          } | Select-Object -First 1
+          $resolved = if ($toolDir) { $toolDir.FullName } else { $dest }
+          "CODE_SIGN_TOOL_PATH=$resolved" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "CodeSignTool ready at $resolved"
+
+      - name: Build and Sign Windows Installer & Portable EXE
+        shell: pwsh
+        env:
+          SIGNING_PROVIDER: esigner
+          SSL_COM_ESIGNER_USERNAME: ${{ secrets.SSL_COM_ESIGNER_USERNAME }}
+          SSL_COM_ESIGNER_PASSWORD: ${{ secrets.SSL_COM_ESIGNER_PASSWORD }}
+          SSL_COM_ESIGNER_CREDENTIAL_ID: ${{ secrets.SSL_COM_ESIGNER_CREDENTIAL_ID }}
+          SSL_COM_ESIGNER_TOTP_SECRET: ${{ secrets.SSL_COM_ESIGNER_TOTP_SECRET }}
+        run: |
+          $selected = "${{ inputs.target || 'all' }}"
+          $targets = switch ($selected) {
+            'nsis' { @('nsis') }
+            'portable' { @('portable') }
+            default { @('nsis', 'portable') }
+          }
+          $args = @('electron-builder', '--config', 'electron-builder.config.cjs', '--win') + $targets + @('--x64', '--config.npmRebuild=false')
+          & npx @args
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify Signed Authenticode Binaries
+        shell: pwsh
+        run: |
+          $files = @()
+          $files += Get-ChildItem -Path "dist-win" -Filter "HeavensLight-Messenger-*.exe"
+          $inner = Get-ChildItem -Path "dist-win\win-unpacked" -Filter "*.exe" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notlike "elevate*" } | Select-Object -First 1
+          if ($inner) { $files += $inner }
+          if ($files.Count -eq 0) {
+            throw "No built Windows executables found in dist-win."
+          }
+          foreach ($exe in $files) {
+            $sig = Get-AuthenticodeSignature -FilePath $exe.FullName
+            Write-Host "$($exe.Name) -> Status: $($sig.Status) | Signer: $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne 'Valid') {
+              throw "Authenticode signature invalid for $($exe.Name): $($sig.Status) ($($sig.StatusMessage))"
+            }
+          }
+
+      - name: Upload Signed Windows Executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: heavens-light-messenger-windows-signed
+          path: heavens-light-messenger-desktop/dist-win/HeavensLight-Messenger-*.exe
+          if-no-files-found: error
+
+      - name: Publish Signed GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: heavens-light-messenger-desktop/dist-win/HeavensLight-Messenger-*.exe
+          generate_release_notes: true

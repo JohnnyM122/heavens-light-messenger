@@ -14,6 +14,7 @@
       color: #f8fafc;
       font-family: 'Segoe UI', system-ui, sans-serif;
       padding: 24px;
+      -webkit-app-region: drag;
     }
     .card {
       max-width: 440px;
@@ -23,6 +24,7 @@
       padding: 28px;
       text-align: center;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      -webkit-app-region: no-drag;
     }
     img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px; }
     h1 { font-size: 1.25rem; margin: 0 0 8px; }
@@ -44,7 +46,10 @@
     <img src="assets/icon.png" alt="" />
     <h1>Unable to Reach Heaven's Light Messenger</h1>
     <p>Please check your internet connection or server status and try reconnecting.</p>
-    <button type="button" onclick="window.hlMessengerDesktop?.retry()">Retry Connection</button>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" onclick="window.hlMessengerDesktop?.retry()">Retry Connection</button>
+      <button type="button" style="background:transparent;border:1px solid #334155;color:#cbd5e1;" onclick="window.electron?.windowClose()">Close</button>
+    </div>
   </div>
 </body>
 </html>
